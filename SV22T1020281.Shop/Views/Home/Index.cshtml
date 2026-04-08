@@ -1,0 +1,157 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+    var products = ViewBag.FeaturedProducts as List<Product> ?? new List<Product>();
+    var categories = ViewBag.Categories as List<Category> ?? new List<Category>();
+    string[] icons = { "bi-lightning-charge", "bi-trophy", "bi-bootstrap", "bi-activity", "bi-heart-pulse", "bi-star", "bi-grid-3x3-gap", "bi-shop", "bi-speedometer2", "bi-award" };
+}
+
+<section class="home-hero-dtn mb-0">
+    <div class="container home-hero-dtn__inner">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7 order-2 order-lg-1">
+                <span class="home-hero-dtn__badge"><i class="bi bi-patch-check-fill"></i> Chính hãng</span>
+                <h1 class="home-hero-dtn__title">
+                    Bứt phá tốc độ<br />
+                    <span class="home-hero-dtn__accent">Giày thể thao chính hãng</span>
+                </h1>
+                <p class="home-hero-dtn__lead">Chạy bộ, sân bóng rổ hay phố — chọn đôi vừa chân, giao nhanh, đổi size dễ dàng.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-light btn-lg px-4">
+                        <i class="bi bi-bootstrap me-2"></i>Mua ngay
+                    </a>
+                    <a asp-controller="Home" asp-action="Contact" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-chat-dots me-2"></i>Tư vấn size
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 order-1 order-lg-2">
+                <div class="home-hero-dtn__visual reveal">
+                    <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container home-cat-rail-wrap">
+    <div class="home-cat-rail reveal-stagger">
+        <a asp-controller="Product" asp-action="Index" asp-route-search="chạy" class="home-cat-rail__chip reveal"><i class="bi bi-activity"></i> Chạy bộ</a>
+        <a asp-controller="Product" asp-action="Index" asp-route-search="bóng" class="home-cat-rail__chip reveal"><i class="bi bi-trophy"></i> Bóng rổ</a>
+        <a asp-controller="Product" asp-action="Index" class="home-cat-rail__chip reveal"><i class="bi bi-stars"></i> Mới về</a>
+        <a asp-controller="Home" asp-action="Contact" class="home-cat-rail__chip reveal"><i class="bi bi-rulers"></i> Bảng size</a>
+    </div>
+</div>
+
+<div class="container mb-4">
+    <div class="home-promo-strip reveal-stagger">
+        <a asp-controller="Product" asp-action="Index" class="home-promo-chip reveal">
+            <i class="bi bi-truck"></i>
+            <span><strong>Miễn phí ship</strong> <span>Đơn từ 500k</span></span>
+        </a>
+        <a asp-controller="Product" asp-action="Index" class="home-promo-chip reveal">
+            <i class="bi bi-shield-check"></i>
+            <span><strong>Chính hãng</strong> <span>Bảo hành — Đổi trong 7 ngày</span></span>
+        </a>
+        <a asp-controller="Home" asp-action="Contact" class="home-promo-chip reveal">
+            <i class="bi bi-headset"></i>
+            <span><strong>Hỗ trợ 24/7</strong> <span>Chọn mã giày &amp; size</span></span>
+        </a>
+    </div>
+</div>
+
+<div class="container py-4">
+    @if (categories.Any())
+    {
+        <section class="mb-5 pt-2">
+            <h2 class="section-title">Danh mục nổi bật</h2>
+            <div class="row g-3 reveal-stagger">
+                @for (int i = 0; i < categories.Count && i < 10; i++)
+                {
+                    var cat = categories[i];
+                    <div class="col-6 col-md-3 col-lg">
+                        <div class="reveal h-100">
+                            <a class="category-card d-block h-100" asp-controller="Product" asp-action="Index" asp-route-categoryId="@cat.CategoryID">
+                                <i class="bi @icons[i % icons.Length]"></i>
+                                <h6>@cat.CategoryName</h6>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+
+    <section class="mb-5">
+        <div class="row g-3 reveal-stagger">
+            <div class="col-lg-6">
+                <div class="reveal h-100">
+                    <a asp-controller="Product" asp-action="Index" class="home-mid-banner home-mid-banner--run d-block text-decoration-none h-100">
+                        <div class="home-mid-banner__content">
+                            <span class="small text-uppercase opacity-75">Ưu đãi tuần này</span>
+                            <h3 class="fw-bold mb-2 mt-1">Chạy bộ &amp; training</h3>
+                            <p class="mb-3 small">Giày êm gối, đế bám đường — xem deal mỗi ngày</p>
+                            <span class="btn btn-sm fw-semibold rounded-pill">Khám phá <i class="bi bi-arrow-right ms-1"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="reveal h-100">
+                    <a asp-controller="Account" asp-action="Register" class="home-mid-banner home-mid-banner--court d-block text-decoration-none h-100">
+                        <div class="home-mid-banner__content">
+                            <span class="small text-uppercase">Thành viên mới</span>
+                            <h3 class="fw-bold mb-2 mt-1">Đăng ký nhận ưu đãi</h3>
+                            <p class="mb-3 small">Ưu đãi dành cho thành viên ĐTN Sport</p>
+                            <span class="btn btn-sm fw-semibold rounded-pill">Đăng ký miễn phí <i class="bi bi-arrow-right ms-1"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @if (products.Any())
+    {
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="section-title mb-0">Được xem nhiều nhất</h2>
+                <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary btn-sm">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="row g-3 reveal-stagger">
+                @foreach (var p in products)
+                {
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="product-card reveal h-100">
+                            <a asp-controller="Product" asp-action="Detail" asp-route-id="@p.ProductID">
+                                <div class="card-img-wrap">
+                                    <img src="@(string.IsNullOrEmpty(p.Photo) ? "/images/products/noproduct.png" : "/images/products/" + p.Photo)"
+                                         alt="@p.ProductName" />
+                                </div>
+                            </a>
+                            <div class="card-body">
+                                <a class="product-name" asp-controller="Product" asp-action="Detail" asp-route-id="@p.ProductID">@p.ProductName</a>
+                                <div class="product-price">@p.Price.ToString("N0") đ</div>
+                                <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                                    <input type="hidden" name="productId" value="@p.ProductID" />
+                                    <button type="submit" class="btn btn-add-cart w-100">
+                                        <i class="bi bi-cart-plus me-1"></i>Thêm vào giỏ
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+
+    <section class="home-bottom-cta text-center rounded-4 overflow-hidden mb-2 reveal">
+        <div class="home-bottom-cta__inner py-5 px-3">
+            <h3 class="fw-bold mb-2">Cùng ĐTN Sport chinh phục mọi sân</h3>
+            <p class="mb-4 text-muted-cta mx-auto" style="max-width:520px;">Thanh toán tiện lợi — Giao nhanh — Đổi size trong tuần đầu</p>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary btn-lg fw-semibold px-5">
+                <i class="bi bi-bootstrap me-2"></i>Vào cửa hàng
+            </a>
+        </div>
+    </section>
+</div>

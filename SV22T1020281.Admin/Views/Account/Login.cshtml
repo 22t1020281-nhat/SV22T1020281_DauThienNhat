@@ -1,0 +1,95 @@
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ĐTN Admin — Đăng nhập</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322c55e'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/adminlte/css/adminlte.css" />
+    <link rel="stylesheet" href="@Url.Content("~/css/site.css")" asp-append-version="true" />
+</head>
+<body class="login-page login-page--dtn">
+    <div class="login-page__mesh" aria-hidden="true"></div>
+    <div class="login-page__glow login-page__glow--1" aria-hidden="true"></div>
+    <div class="login-page__glow login-page__glow--2" aria-hidden="true"></div>
+
+    <main class="login-dtn-shell">
+        <section class="login-dtn-hero d-none d-lg-flex" aria-hidden="true">
+            <div class="login-dtn-hero__content">
+                <p class="login-dtn-hero__eyebrow">Quản trị</p>
+                <h1 class="login-dtn-hero__title">ĐTN Sport</h1>
+                <p class="login-dtn-hero__lead">Bảng điều khiển cửa hàng giày thể thao — đơn hàng, sản phẩm, nhân sự.</p>
+                <ul class="login-dtn-hero__bullets">
+                    <li><i class="bi bi-shield-check"></i> Truy cập an toàn</li>
+                    <li><i class="bi bi-speedometer2"></i> Thao tác nhanh</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="login-dtn-panel">
+            <div class="login-dtn-card card border-0 shadow-lg">
+                <div class="card-body login-dtn-card__body p-4 p-sm-5">
+                    <div class="text-center mb-4">
+                        <a href="/" class="login-dtn-brand d-inline-block text-decoration-none" title="ĐTN Admin">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 44" fill="none" role="img" class="login-dtn-brand__logo" width="200" height="44" aria-label="ĐTN Sport">
+                                <defs>
+                                    <linearGradient id="loginDtnLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#22c55e" />
+                                        <stop offset="100%" stop-color="#2563eb" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="40" height="40" rx="10" y="2" fill="url(#loginDtnLogoGrad)" />
+                                <path fill="#fff" d="M12 28c0-6 4-10 10-10h2l2 6h-4c-2 0-3 1.5-3 4h7v6H12v-6z" opacity=".95" />
+                                <path stroke="#fff" stroke-width="2" stroke-linecap="round" d="M22 14l3 4-3 4" opacity=".9" />
+                                <text x="48" y="30" fill="#0f172a" font-family="Segoe UI,system-ui,sans-serif" font-size="22" font-weight="800">ĐTN</text>
+                                <text x="118" y="30" fill="#2563eb" font-family="Segoe UI,system-ui,sans-serif" font-size="20" font-weight="700">SPORT</text>
+                            </svg>
+                        </a>
+                        <p class="login-dtn-card__subtitle text-muted small mt-3 mb-0">Đăng nhập hệ thống quản trị</p>
+                    </div>
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger border-0 py-2 small mb-3">
+                            @Html.ValidationSummary(true)
+                        </div>
+                    }
+
+                    <form asp-action="Login" asp-controller="Account" method="post" class="login-dtn-form">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-secondary">Email</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text login-dtn-input-icon"><i class="bi bi-envelope"></i></span>
+                                <input type="email" name="email" class="form-control login-dtn-input" placeholder="you@company.com" autocomplete="username" autofocus />
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold text-secondary">Mật khẩu</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text login-dtn-input-icon"><i class="bi bi-lock-fill"></i></span>
+                                <input type="password" name="password" class="form-control login-dtn-input" placeholder="••••••••" autocomplete="current-password" />
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lg login-dtn-submit text-white fw-semibold">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <p class="login-dtn-footer text-center small mt-4 mb-0">© @DateTime.Now.Year ĐTN Sport · Admin</p>
+        </div>
+    </main>
+
+    <script src="~/lib/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>
